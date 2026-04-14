@@ -9,7 +9,7 @@ import java.net.http.HttpResponse;
 import jakarta.annotation.security.RolesAllowed;
 @Path("translate")
 public class TranslatorResource {
-    private static final String API_KEY = "AIzaSyAl98Ache-U_n05AXdruli8UYswNZHTQ-U";
+    private static final String API_KEY = "API_KEY";
     private static final String GEMINI_URL =
             "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash-lite:generateContent?key=" + API_KEY;
 
