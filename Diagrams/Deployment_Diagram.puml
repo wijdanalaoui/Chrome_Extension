@@ -1,0 +1,31 @@
+@startuml
+node "Client Machine" {
+  artifact "Chrome Extension"
+  artifact "PHP Client App"
+  artifact "Python Client App"
+}
+
+node "Mobile Device" {
+  artifact "React Native App"
+}
+
+node "Application Server" {
+  node "WildFly Server" {
+    artifact "DFINAL.war" {
+      component "RestApiApplication"
+      component "TranslatorResource"
+    }
+  }
+}
+
+cloud "Google Gemini API" {
+  component "gemini-2.5-flash-lite"
+}
+
+"Chrome Extension" --> "DFINAL.war" : HTTP POST /restapi/translate
+"PHP Client App" --> "DFINAL.war" : HTTP POST /restapi/translate
+"Python Client App" --> "DFINAL.war" : HTTP POST /restapi/translate
+"React Native App" --> "DFINAL.war" : HTTP POST /restapi/translate
+
+"DFINAL.war" --> "gemini-2.5-flash-lite" : HTTPS generateContent
+@enduml

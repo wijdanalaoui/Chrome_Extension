@@ -1,0 +1,40 @@
+@startuml
+class RestApiApplication {
+  +ApplicationPath("restapi")
+}
+
+class TranslatorResource {
+  -API_KEY : String
+  -GEMINI_URL : String
+  +translate(sourceText : String) : Response
+  -callGeminiLLM(input : String) : String
+  -escapeJson(text : String) : String
+}
+
+class PHPClient {
+  +sendRequest(text : String)
+}
+
+class PythonClient {
+  +sendRequest(text : String)
+}
+
+class ReactNativeClient {
+  +translateText(text : String)
+}
+
+class ChromeExtensionClient {
+  +openSidePanel()
+  +sendSelectedText(text : String)
+}
+
+class GeminiAPI <<external>>
+
+RestApiApplication --> TranslatorResource : configures
+TranslatorResource --> GeminiAPI : generateContent()
+
+PHPClient --> TranslatorResource : POST /translate
+PythonClient --> TranslatorResource : POST /translate
+ReactNativeClient --> TranslatorResource : POST /translate
+ChromeExtensionClient --> TranslatorResource : POST /translate
+@enduml

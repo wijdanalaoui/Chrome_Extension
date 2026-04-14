@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darija Translator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f8f9fa;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 10px;
+      resize: vertical;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .output {
+      margin-top: 16px;
+      padding: 12px;
+      background: white;
+      border: 1px solid #ddd;
+      min-height: 60px;
+      white-space: pre-wrap;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .error {
+      color: #b00020;
+    }
+
+    .success {
+      color: #0a7d2c;
+    }
+  </style>
+</head>
+<body>
+  <h2>Darija Translator</h2>
+
+  <label for="sourceText">Selected text</label>
+  <textarea id="sourceText" placeholder="Selected text will appear here automatically..."></textarea>
+
+  <button id="translateBtn">Translate</button>
+
+  <label for="translationBox">Translation</label>
+  <div id="translationBox" class="output"></div>
+
+  <div id="status" class="status"></div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
